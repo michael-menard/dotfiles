@@ -221,19 +221,6 @@ if command -v claude &>/dev/null; then
 fi
 
 # =============================================================================
-# OpenCode (personal machine only)
-# =============================================================================
-if command -v opencode &>/dev/null; then
-  alias oc='opencode'
-  alias oc-sonnet='opencode --model anthropic/claude-sonnet-4'
-  alias oc-haiku='opencode --model anthropic/claude-haiku-3.5'
-  alias oc-4o='opencode --model openai/gpt-4o'
-  alias oc-4o-mini='opencode --model openai/gpt-4o-mini'
-  alias oc-gemini='opencode --model openrouter/gemini-flash'
-  alias oc-deepseek='opencode --model ollama/deepseek-coder-v2:16b'
-fi
-
-# =============================================================================
 # Task Master (personal machine only)
 # =============================================================================
 if command -v task-master &>/dev/null; then
