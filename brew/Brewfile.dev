@@ -3,7 +3,6 @@
 # Terminals and multiplexers
 cask 'ghostty'
 brew 'herdr'
-brew 'zellij'
 
 # Development
 cask 'visual-studio-code'
