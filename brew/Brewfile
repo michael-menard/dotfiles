@@ -6,6 +6,7 @@
 brew 'git'
 brew 'gh'
 brew 'stow'                    # dotfiles symlinks
+brew 'gnupg'                   # gpg (config: stow package gnupg)
 brew 'mise'                    # global runtime manager; tools in ~/.config/mise/config.toml (node, uv, omp); shims on PATH via .zshenv
 brew 'worktrunk'               # git worktree manager (wt)
 cask 'tailscale-app'           # tailnet; every machine is reached over it
