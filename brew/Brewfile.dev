@@ -1,0 +1,37 @@
+# Dev machine: terminals, agents, editors, desktop apps.
+
+# Terminals and multiplexers
+cask 'ghostty'
+brew 'herdr'
+
+# Development
+cask 'visual-studio-code'
+cask 'boop'
+brew 'gcc'
+brew 'awscli'
+brew 'git-extras'
+brew 'glow'
+brew 'graphviz'
+brew 'libpq'                   # psql against the stack host
+brew 'vhs'
+brew 'arduino-cli'             # train automation firmware
+
+# Documents
+brew 'pandoc'
+brew 'poppler'
+brew 'weasyprint'
+cask 'mactex'                  # apps/automation/docs/*.tex workbooks
+
+# Desktop apps
+cask 'google-chrome'
+cask 'brave-browser'
+cask 'maccy'
+cask 'rectangle'
+cask 'keka'
+cask 'obs'                     # config: stow package obs
+cask 'calibre'
+cask 'vlc'
+brew 'yt-dlp'
+cask 'macfuse'
+cask 'qlimagesize'
+cask 'qlvideo'

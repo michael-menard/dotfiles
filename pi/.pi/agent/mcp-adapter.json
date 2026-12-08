@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "coderabbitai": {
+      "command": "bash",
+      "args": ["/Users/michaelmenard/.pi/mcp-runners/coderabbitai.sh"]
+    }
+  },
+  "imports": [
+    "claude-code",
+    "claude-desktop",
+    "vscode"
+  ]
+}

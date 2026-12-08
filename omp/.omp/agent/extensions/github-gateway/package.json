@@ -1,0 +1,9 @@
+{
+  "name": "pi-github-gateway",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}

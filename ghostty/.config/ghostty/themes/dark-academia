@@ -1,0 +1,29 @@
+# Dark Academia — aged parchment on leather-bound dark
+# Warm, muted palette: sepia, brass, burgundy, sage, ink-blue.
+
+background = 1c1814
+foreground = cdbb98
+cursor-color = c9a25f
+cursor-text = 1c1814
+selection-background = 3a3128
+selection-foreground = e6d7b8
+
+# Normal
+palette = 0=2b2620
+palette = 1=a8574a
+palette = 2=869a6a
+palette = 3=c9a25f
+palette = 4=6f88a0
+palette = 5=9b7391
+palette = 6=6f978c
+palette = 7=cdbb98
+
+# Bright
+palette = 8=4a4238
+palette = 9=c47063
+palette = 10=a3b585
+palette = 11=e0bc78
+palette = 12=8ba3ba
+palette = 13=b78fac
+palette = 14=8cb2a6
+palette = 15=e6d7b8

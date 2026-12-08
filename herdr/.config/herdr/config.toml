@@ -6,18 +6,53 @@ onboarding = false
 
 [theme]
 # Warm earth tones to match the Dark Academia aesthetic.
-name = "gruvbox"
+name = "nord"
 
+auto_switch = false
 [keys]
 # Prefix key to enter prefix mode (default: ctrl+b).
 prefix = "ctrl+space"
 
-# Disable herdr's native worktree create (a bare `git worktree add` that skips the
-# project's worktree pipeline). Worktrees are created via `wt` / `epic-start`, not
-# herdr; keeping this empty stops a stray prefix+shift+g from making a half-set-up
-# worktree. (The prefix+shift+g -> wt-new-tab.sh routing binding was removed — the
-# wt<->herdr integration is retired now that zellij is the terminal driver.)
+# Herdr's native worktree create is a bare `git worktree add` that skips the project's
+# worktree pipeline (validate-branch -> freshen -> link-ignored -> deps), so it stays
+# disabled. Worktrees are created by worktrunk (`wt`) via the `worktrunk` herdr plugin
+# (devashish2203/herdr-worktrunk): wt creates the checkout + runs the hooks, then the
+# plugin ATTACHES it with `herdr worktree open` (open_mode = "workspace", set in
+# `herdr plugin config-dir worktrunk`/config.toml).
 new_worktree = ""
+
+# Worktrunk plugin actions. prefix+shift+g takes over the (disabled) native new-worktree
+# key; the others avoid native binds (prefix+shift+d = close_workspace, prefix+c = new_tab,
+# prefix+r = resize_mode).
+[[keys.command]]
+key = "prefix+shift+g"
+type = "plugin_action"
+command = "worktrunk.open"
+description = "Worktree: switch / create from default branch"
+
+[[keys.command]]
+key = "prefix+shift+c"
+type = "plugin_action"
+command = "worktrunk.open-current"
+description = "Worktree: switch / create from current branch"
+
+[[keys.command]]
+key = "prefix+shift+r"
+type = "plugin_action"
+command = "worktrunk.open-with-remotes"
+description = "Worktree: switch / create from local or remote branches"
+
+[[keys.command]]
+key = "prefix+alt+d"
+type = "plugin_action"
+command = "worktrunk.remove"
+description = "Worktree: remove"
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "plugin_action"
+command = "worktrunk.merge"
+description = "Worktree: merge into the target branch"
 
 [ui]
 # Show detected agent names in split pane borders.
@@ -26,6 +61,27 @@ show_agent_labels_on_pane_borders = true
 # Background notifications: alert when an agent finishes or needs input.
 # herdr suppresses these for the tab you're currently looking at.
 agent_panel_scope = "all"
+# The Agents panel is the herd view: rows grouped by workspace (Spaces order).
+agent_panel_sort = "spaces"
+
+# Agents panel: line 2 carries workspace·tab·pane, line 1 the agent.
+# $summary stays available as a token if you want report-metadata detail later.
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  ["state_icon", "agent", "state_text"],
+  ["workspace", "tab", "pane"],
+]
+
+# Spaces panel: herd-lite sets $epic/$wave tokens via workspace report-metadata;
+# rows vanish when all their tokens are empty, so non-herd spaces are unaffected.
+[ui.sidebar.spaces]
+row_gap = 0
+rows = [
+  ["state_icon", "workspace"],
+  ["$epic", "$wave"],
+  ["branch", "git_status"],
+]
 [ui.toast]
 delivery = "herdr"
 

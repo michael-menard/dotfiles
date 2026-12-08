@@ -78,3 +78,16 @@ pnpm-debug.log*
 .pi/agent/run-history.jsonl
 .pi/agent/npm/
 .pi/context-mode/
+
+# omp / agents — secrets and runtime state
+.omp/agent/mcp.json
+.omp/agent/.env
+.omp/agent/*.db*
+.omp/agent/*.lock
+.omp/agent/sessions/
+.omp/agent/cache/
+.omp/agent/blobs/
+.claude.json*
+.config/worktrunk/approvals.toml*
+.aws/credentials
+.gnupg/private-keys-v1.d/

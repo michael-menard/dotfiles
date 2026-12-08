@@ -1,0 +1,114 @@
+modelRoles:
+  plan: anthropic/claude-opus-5-5:high
+  task: anthropic/claude-sonnet-5-5:high
+  advisor: anthropic/claude-opus-5-5:high
+  smol: openrouter/qwen/qwen3.8-27b:medium
+  commit: anthropic/claude-haiku-5-5:low
+  tiny: openrouter/z-ai/glm-5.3-flash:low
+  slow: anthropic/claude-opus-5-5:high
+  memory: anthropic/claude-haiku-5-5:auto
+  widget: anthropic/claude-haiku-5-5
+  judge: anthropic/claude-haiku-5-5:auto
+  colony-foreman: anthropic/claude-sonnet-5-5:medium
+  colony-groom: anthropic/claude-sonnet-5-5:medium
+  colony-dev: anthropic/claude-sonnet-5-5:high
+  colony-test-author: anthropic/claude-opus-5-5:high
+  colony-qa: anthropic/claude-sonnet-5-5:medium
+  colony-review: anthropic/claude-opus-5-5:high
+  colony-review-axis: anthropic/claude-opus-5-5:high
+  colony-review-verifier: anthropic/claude-opus-5-5:high
+  colony-ci: anthropic/claude-haiku-5-5:low
+  colony-land: anthropic/claude-haiku-5-5:high
+  colony-checker: anthropic/claude-haiku-5-5:high
+  colony-triage: anthropic/claude-sonnet-5-5:high
+symbolPreset: nerd
+composer:
+  shape: pi
+theme:
+  dark: mahogany
+  light: light
+setupVersion: 3
+session:
+  warnCost: 15
+retry:
+  fallbackChains:
+    task:
+      - openrouter/qwen/qwen3.7-max
+    default:
+      - openrouter/z-ai/glm-5.3-flash
+prewalk:
+  auto: "on"
+enabledProviders:
+  - anthropic
+  - openrouter
+skills:
+  enableClaudeUser: true
+commands:
+  enableClaudeUser: true
+bash:
+  patterns:
+    - match: "*.env.example*"
+      approval: allow
+    - match: "*lego-prod.env*"
+      approval: deny
+    - match: rm *
+      approval: deny
+    - match: rmdir *
+      approval: deny
+    - match: curl *
+      approval: deny
+    - match: wget *
+      approval: deny
+    - match: git worktree add*
+      approval: deny
+    - match: git worktree remove*
+      approval: deny
+    - match: git branch -D *
+      approval: deny
+    - match: git branch -d *
+      approval: deny
+    - match: git reset --hard*
+      approval: deny
+    - match: git push --force*
+      approval: deny
+    - match: git push -f *
+      approval: deny
+    - match: launchctl bootout *
+      approval: deny
+    - match: launchctl bootstrap *
+      approval: deny
+    - match: pkill *
+      approval: deny
+    - match: kill *
+      approval: deny
+    - match: chmod *
+      approval: deny
+tools:
+  restrictedFolders:
+    - ~/.ssh
+    - ~/.aws
+    - ~/.gnupg
+terminal:
+  showProgress: true
+dev:
+  autoqaConsent: granted
+defaultThinkingLevel: auto
+update:
+  auto: true
+extendedContext: true
+ask:
+  timeout: 0
+cycleOrder:
+  - smol
+  - default
+  - slow
+compaction:
+  midTurnEnabled: true
+  methodOrder:
+    - handoff
+    - soft
+    - shake
+  handoffSaveToDisk: true
+  keepRecentTokens: 30000
+  idleEnabled: true
+  thresholdPercent: 70

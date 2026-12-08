@@ -6,11 +6,14 @@ font-family = JetBrainsMono Nerd Font Mono
 font-size = 14
 
 # Theme
-theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+theme = dark-academia
 
 # Window
 window-decoration = true
-background-opacity = 0.95
+background-opacity = 1
 
 # Shell integration
 shell-integration = zsh
+# Don't let shell integration auto-rename tabs to the cwd/command — this would
+# clobber the `wt <n>` title set via OSC 2 in .zshrc between every prompt.
+shell-integration-features = no-title
