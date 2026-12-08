@@ -260,14 +260,6 @@ print(p["pane_id"]) if p else exit(1)') || { echo "kla: no focused pane"; return
   herdr pane close "$pane"
 }
 
-# ── zellij ───────────────────────────────────────────────
-# Attach to session "main" if it exists, otherwise create it.
-alias zj='zellij attach -c main'
-# Launch the dev layout in a fresh session:
-alias zjdev='zellij --layout dev'
-# Claude 3-column workspace (converted from tmuxinator):
-alias zjclaude='zellij --layout claude'
-
 # Pi
 export PATH="/Users/michaelmenard/.local/share/mise/installs/node/22.23.1/bin:$PATH"
 
