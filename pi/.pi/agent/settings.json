@@ -1,18 +1,26 @@
 {
-  "lastChangelogVersion": "0.83.0",
+  "lastChangelogVersion": "1.4.0",
   "theme": "dark",
+  "externalEditor": "hx",
   "packages": [
     "npm:pi-web-access",
     "npm:pi-mcp-adapter",
     "npm:context-mode",
     "npm:@juicesharp/rpiv-todo",
     "npm:@tmustier/pi-ralph-wiggum",
-    "npm:pi-ollama-cloud-provider",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:@quintinshaw/pi-dynamic-workflows",
+    "npm:pi-memory",
+    "npm:@gotgenes/pi-permission-system"
   ],
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 50000,
+    "keepRecentTokens": 40000
+  },
   "defaultProvider": "ollama-cloud",
-  "defaultModel": "glm-5.2",
-  "defaultThinkingLevel": "medium",
+  "defaultModel": "glm-5.3-flash",
+  "defaultThinkingLevel": "high",
   "hideThinkingBlock": true,
   "defaultProjectTrust": "always",
   "skills": [
@@ -22,6 +30,7 @@
     "~/.claude/agents"
   ],
   "extensions": [
-    "~/.pi/extensions/ghostty-tab-notify.ts"
+    "~/.pi/extensions/ghostty-tab-notify.ts",
+    "-builtin:mcp"
   ]
 }

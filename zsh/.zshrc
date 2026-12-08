@@ -31,12 +31,7 @@ fi
 # =============================================================================
 # Runtime Version Managers
 # =============================================================================
-# asdf (personal machine)
-if [[ -f /opt/homebrew/opt/asdf/libexec/asdf.sh ]]; then
-  source /opt/homebrew/opt/asdf/libexec/asdf.sh
-fi
-
-# mise (work machine — replaces asdf)
+# mise
 if command -v mise &>/dev/null; then
   eval "$(mise activate zsh)"
 fi
@@ -69,14 +64,6 @@ eval "$(starship init zsh)"
 # Navigation
 # =============================================================================
 eval "$(zoxide init zsh)"
-
-# =============================================================================
-# Docker Completions (Docker Desktop — personal machine only)
-# =============================================================================
-if [[ -d "$HOME/.docker/completions" ]]; then
-  fpath=("$HOME/.docker/completions" $fpath)
-  autoload -Uz compinit && compinit
-fi
 
 # =============================================================================
 # Worktrunk
@@ -242,11 +229,10 @@ fi
 # Machine-Specific Overrides
 # =============================================================================
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/michaelmenard/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
+
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 
 # herdr: kill the tab (klt) / space (kls) you're currently focused in
 klt() {
@@ -287,3 +273,24 @@ export PATH="/Users/michaelmenard/.local/share/mise/installs/node/22.23.1/bin:$P
 
 # wrkr: run the autonomous LangGraph dev-loop supervisor in work-pane sessions
 export WRKR_AGENT=devloop
+
+
+# pi lean profile — no packages/extensions/skills (fast local-model turns; tokens 31.5k -> 2.2k)
+pilean() { PI_CODING_AGENT_DIR=~/.pi/agent-lean pi "$@"; }
+
+# omp loop mode — autonomous, stops only for destructive actions (see ~/.omp/agent/loop.md)
+alias omploop='omp --append-system-prompt ~/.omp/agent/loop.md'
+
+# Autonomous Colony foreman: `foreman <issue>` (story, epic or initiative). Runs from the primary
+# checkout so worktrees land under .worktrees/ (CodeFika/monorepo #5337, #5338, #5390).
+foreman() {
+  if [[ "$1" != <-> ]]; then
+    echo "usage: foreman <issue-number>" >&2
+    return 2
+  fi
+  cd "$HOME/Development/Monorepo" || return 1
+  omp -e .colony/omp/foreman-extension.ts "/foreman $1"
+}
+
+# Open omp when typing pi
+alias pi="omp"

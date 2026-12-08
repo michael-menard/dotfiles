@@ -1,0 +1,4 @@
+[tools]
+"github:can1357/oh-my-pi" = "latest"
+node = "22"
+uv = "latest"

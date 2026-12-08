@@ -1,0 +1,17 @@
+# Pin OpenRouter upstream providers so prompt caches stay warm.
+# `order` prefers the first provider and falls back to the next only when it is unavailable.
+providers:
+  openrouter:
+    modelOverrides:
+      qwen/qwen3.8-27b:
+        compat:
+          openRouterRouting:
+            order: [deepinfra, near-ai]
+      z-ai/glm-5.3-flash:
+        compat:
+          openRouterRouting:
+            order: [fireworks, together]
+      qwen/qwen3.7-max:
+        compat:
+          openRouterRouting:
+            only: [alibaba]
