@@ -80,7 +80,6 @@ pnpm-debug.log*
 .pi/context-mode/
 
 # omp / agents — secrets and runtime state
-.omp/agent/mcp.json
 .omp/agent/.env
 .omp/agent/*.db*
 .omp/agent/*.lock

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "postgres-monorepo": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:postgres@mac-studio-32:5432/monorepo"
+      ],
+      "env": {},
+      "cwd": "${HOME}"
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "env": {},
+      "cwd": "${HOME}"
+    },
+    "playwright": {
+      "command": "bash",
+      "args": [
+        "/Users/michaelmenard/.omp/mcp-runners/playwright.sh"
+      ],
+      "type": "stdio"
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browserUrl",
+        "http://127.0.0.1:9222"
+      ],
+      "env": {},
+      "cwd": "${HOME}"
+    },
+    "context-mode": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/Users/michaelmenard/.omp/plugins/node_modules/context-mode/server.bundle.mjs"
+      ]
+    },
+    "knowledge-base": {
+      "command": "node",
+      "args": [
+        "/Users/michaelmenard/Development/Monorepo/apps/api/knowledge-base/dist/mcp-server/index.js"
+      ],
+      "env": {
+        "DATABASE_URL": "postgresql://kbuser:TestPassword123!@localhost:5433/knowledgebase",
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+      }
+    },
+    "postgres-knowledgebase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://kbuser:TestPassword123!@localhost:5433/knowledgebase"
+      ]
+    },
+    "fusion": {
+      "type": "http",
+      "url": "http://127.0.0.1:27182/mcp"
+    }
+  }
+}
