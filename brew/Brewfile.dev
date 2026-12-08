@@ -2,7 +2,6 @@
 
 # Terminals and multiplexers
 cask 'ghostty'
-cask 'cmux'
 brew 'herdr'
 brew 'zellij'
 
