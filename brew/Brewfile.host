@@ -1,0 +1,5 @@
+# Stack + CI runner host: containers and the services' client tools.
+cask 'orbstack'
+brew 'libpq'
+brew 'minio'
+brew 'mosquitto'
